@@ -1,4 +1,4 @@
-# Updated Nov 21, 2026
+# Updated December 8, 2026
 
 param(
     # Can include this switch when running from the .wsb file to indicate it's the first launch of the sandbox
@@ -49,7 +49,7 @@ Set-ItemProperty -Path "HKCU:\Software\Microsoft\Clipboard" -Name "EnableClipboa
 
 # Increase the output history of powershell / cmd to max number of lines
 If (!(Test-Path "HKCU:\Console")) { New-Item -Path "HKCU:\Console" -Force | Out-Null }
-Set-ItemProperty -Path "HKCU:\Console" -Name "ScreenBufferSize" -Value 4294967295 -Type DWord
+Set-ItemProperty -Path "HKCU:\Console" -Name "ScreenBufferSize" -Value 0x7FFE0078 -Type DWord
 
 # Disable spotlight wallpaper, and set the wallpaper to the default light theme wallpaper
 If (!(Test-Path "HKCU:\Software\Microsoft\Windows\CurrentVersion\DesktopSpotlight\Settings")) { New-Item -Path "HKCU:\Software\Microsoft\Windows\CurrentVersion\DesktopSpotlight\Settings" -Force | Out-Null } # Ensures the key exists
